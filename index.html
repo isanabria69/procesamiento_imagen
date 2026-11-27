@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Biomedical Image Lab</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo">
+        <div class="logo-icon">✚</div>
+
+        <div>
+            <h1>Biomedical Image Lab</h1>
+            <p>Digital Medical Image Processing</p>
+        </div>
+    </div>
+
+    <div class="estado">
+        <span class="punto"></span>
+        SISTEMA DISPONIBLE
+    </div>
+
+</header>
+
+
+<main class="contenedor">
+
+    <section class="hero">
+
+        <span class="etiqueta">MEDICAL IMAGE ANALYSIS</span>
+
+        <h2>Laboratorio de procesamiento biomédico</h2>
+
+        <p>
+            Plataforma para el análisis y procesamiento digital
+            de radiografías mediante algoritmos computacionales.
+        </p>
+
+    </section>
+
+
+    <section class="panel">
+
+        <div class="titulo-panel">
+
+            <span class="numero">01</span>
+
+            <div>
+                <h2>Cargar radiografía</h2>
+                <p>Selecciona una imagen médica para comenzar.</p>
+            </div>
+
+        </div>
+
+
+        <form id="formulario">
+
+            <div class="zona-carga">
+
+                <div class="icono-carga">⇧</div>
+
+                <h3>Selecciona tu imagen</h3>
+
+                <p>Formatos permitidos: JPG, JPEG y PNG</p>
+
+                <input
+                    type="file"
+                    id="imagen"
+                    name="imagen"
+                    accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                    required
+                >
+
+                <label for="imagen" class="boton-archivo">
+                    Seleccionar archivo
+                </label>
+
+                <p id="nombreArchivo" class="nombre-archivo">
+                    Ningún archivo seleccionado
+                </p>
+
+                <small>Máximo 10 MB · Un archivo por análisis</small>
+
+            </div>
+
+
+            <div id="previewContainer" class="preview-container" hidden>
+
+                <h3>Vista previa de la imagen original</h3>
+
+                <img
+                    id="preview"
+                    src=""
+                    alt="Vista previa de la radiografía"
+                >
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="metodo">
+                    Método de procesamiento
+                </label>
+
+                <select id="metodo" name="metodo" required>
+
+                    <option value="clahe">
+                        Mejoramiento de contraste - CLAHE
+                    </option>
+
+                    <option value="gauss">
+                        Filtro Gaussiano
+                    </option>
+
+                    <option value="mediana">
+                        Filtro de Mediana
+                    </option>
+
+                    <option value="canny">
+                        Detección de bordes - Canny
+                    </option>
+
+                    <option value="segmentacion">
+                        Segmentación adaptativa
+                    </option>
+
+                    <option value="morfologia">
+                        Operaciones morfológicas
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button type="submit" id="btnProcesar">
+
+                <span>⚙</span>
+
+                <span id="textoBoton">
+                    EJECUTAR ANÁLISIS
+                </span>
+
+                <span>→</span>
+
+            </button>
+
+        </form>
+
+
+        <div id="mensaje" class="mensaje" hidden></div>
+
+    </section>
+
+
+    <section id="resultados" class="panel resultados" hidden>
+
+        <div class="titulo-panel">
+
+            <span class="numero">02</span>
+
+            <div>
+                <h2>Resultados del procesamiento</h2>
+                <p>Comparación de imágenes y estadísticas.</p>
+            </div>
+
+        </div>
+
+
+        <div id="informacionArchivo" class="informacion-archivo"></div>
+
+
+        <div class="resultados-grid">
+
+            <article class="resultado-card">
+
+                <h3>Imagen original</h3>
+
+                <img
+                    id="imagenOriginal"
+                    src=""
+                    alt="Imagen original"
+                >
+
+            </article>
+
+
+            <article class="resultado-card">
+
+                <h3>Imagen procesada</h3>
+
+                <img
+                    id="imagenProcesada"
+                    src=""
+                    alt="Imagen procesada"
+                >
+
+            </article>
+
+        </div>
+
+
+        <div class="titulo-estadisticas">
+            <h3>Estadísticas de procesamiento</h3>
+        </div>
+
+
+        <div id="estadisticas" class="estadisticas"></div>
+
+
+        <div class="histograma-container">
+
+            <h3>Histograma de la imagen original</h3>
+
+            <canvas id="histograma" width="800" height="240"></canvas>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p>
+        Biomedical Image Lab © 2026 |
+        Procesamiento digital de imágenes médicas
+    </p>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
